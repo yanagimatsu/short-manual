@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>切り抜きショート動画 編集指示マニュアル</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121c;
+  --card: #1a1a2e;
+  --card2: #222240;
+  --accent: #ff6b35;
+  --accent2: #00c9a7;
+  --yellow: #ffd93d;
+  --red: #ff6b6b;
+  --green: #6bff9e;
+  --purple: #a78bfa;
+  --white: #f0f0f5;
+  --gray: #8888a0;
+  --border: #2a2a45;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--card2); border-radius: 3px; }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 2rem;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,107,53,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 50%, rgba(0,201,167,0.06) 0%, transparent 50%);
+  animation: drift 20s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-3%, 2%); }
+}
+.hero-badge {
+  position: relative;
+  display: inline-block;
+  padding: 6px 20px;
+  background: rgba(255,107,53,0.12);
+  border: 1px solid rgba(255,107,53,0.3);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+}
+.hero h1 {
+  position: relative;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.hero h1 span {
+  background: linear-gradient(135deg, var(--accent), #ff9a5c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  position: relative;
+  font-size: 1.15rem;
+  color: var(--gray);
+  font-weight: 400;
+  max-width: 500px;
+}
+.hero-line {
+  position: relative;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  margin: 2rem auto;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  animation: bounce 2s infinite;
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--gray), transparent);
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* Layout */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Section */
+section {
+  padding: 6rem 0;
+  position: relative;
+}
+section + section {
+  border-top: 1px solid var(--border);
+}
+
+.section-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.section-lead {
+  font-size: 1rem;
+  color: var(--gray);
+  margin-bottom: 3rem;
+  max-width: 640px;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.3s;
+}
+.card:hover {
+  border-color: rgba(255,107,53,0.3);
+}
+
+/* Two-col grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 700px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Big quote */
+.big-quote {
+  background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,107,53,0.05));
+  border-left: 4px solid var(--accent);
+  border-radius: 0 16px 16px 0;
+  padding: 2rem 2.5rem;
+  margin: 2rem 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.big-quote small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--gray);
+  margin-top: 0.5rem;
+}
+
+/* Tag */
+.tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.tag-green { background: rgba(107,255,158,0.12); color: var(--green); border: 1px solid rgba(107,255,158,0.25); }
+.tag-red { background: rgba(255,107,107,0.12); color: var(--red); border: 1px solid rgba(255,107,107,0.25); }
+.tag-accent { background: rgba(255,107,53,0.12); color: var(--accent); border: 1px solid rgba(255,107,53,0.25); }
+.tag-accent2 { background: rgba(0,201,167,0.12); color: var(--accent2); border: 1px solid rgba(0,201,167,0.25); }
+.tag-yellow { background: rgba(255,217,61,0.12); color: var(--yellow); border: 1px solid rgba(255,217,61,0.25); }
+.tag-purple { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+
+/* List */
+.check-list {
+  list-style: none;
+  padding: 0;
+}
+.check-list li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 2.2rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.check-list li:last-child { border-bottom: none; }
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* Good / Bad compare */
+.compare-good {
+  background: rgba(107,255,158,0.04);
+  border: 1px solid rgba(107,255,158,0.15);
+  border-radius: 16px;
+  padding: 2rem;
+}
+.compare-bad {
+  background: rgba(255,107,107,0.04);
+  border: 1px solid rgba(255,107,107,0.15);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+/* Steps */
+.step {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  align-items: flex-start;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--accent), #ff9a5c);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #fff;
+}
+.step-content h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.step-content p {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+/* 4-element cards */
+.element-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 700px) {
+  .element-grid { grid-template-columns: 1fr 1fr; }
+}
+.element-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.element-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.element-card.el-impact::before { background: var(--accent); }
+.element-card.el-specific::before { background: var(--accent2); }
+.element-card.el-benefit::before { background: var(--yellow); }
+.element-card.el-curiosity::before { background: var(--purple); }
+.element-card .el-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.element-card .el-desc {
+  font-size: 0.85rem;
+  color: var(--gray);
+  line-height: 1.6;
+}
+.element-card .el-score {
+  margin-top: 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  opacity: 0.3;
+}
+
+/* Score badge */
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--accent), #ff9a5c);
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 1.5rem;
+}
+
+/* Hook patterns */
+.hook-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.hook-card .hook-label {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 110px;
+  text-align: center;
+}
+.hook-card .hook-example {
+  font-size: 1.05rem;
+  font-weight: 600;
+  flex: 1;
+}
+.hook-card .hook-note {
+  font-size: 0.85rem;
+  color: var(--gray);
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .hook-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}
+
+/* Template */
+.template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 700px) {
+  .template-grid { grid-template-columns: 1fr; }
+}
+.template-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.template-item .t-num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.template-item h5 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.template-item p {
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+/* Code block (for template example) */
+.code-block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  font-family: 'Menlo', 'Consolas', monospace;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: var(--gray);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.code-block .hl { color: var(--accent); font-weight: 600; }
+.code-block .hl2 { color: var(--accent2); }
+.code-block .val { color: var(--yellow); }
+.code-block .cmt { color: #555570; }
+
+/* Telop rules */
+.telop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 700px) {
+  .telop-grid { grid-template-columns: 1fr; }
+}
+.telop-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+.telop-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* SE table */
+.se-row {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+.se-row:last-child { border-bottom: none; }
+.se-scene {
+  font-weight: 600;
+  min-width: 180px;
+}
+.se-action {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+/* Flow */
+.flow-track {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding: 1rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+.flow-step {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.flow-node {
+  width: 110px;
+  text-align: center;
+}
+.flow-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  margin: 0 auto 0.6rem;
+}
+.flow-circle.dir { background: var(--accent); }
+.flow-circle.edit { background: var(--accent2); }
+.flow-circle.other { background: var(--card2); border: 1px solid var(--border); }
+.flow-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--white);
+}
+.flow-role {
+  font-size: 0.65rem;
+  color: var(--gray);
+  margin-top: 2px;
+}
+.flow-arrow {
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.8rem;
+}
+
+/* Caution */
+.caution-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255,107,107,0.05);
+  border: 1px solid rgba(255,107,107,0.15);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.caution-x {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: rgba(255,107,107,0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.caution-text {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.caution-reason {
+  color: var(--red);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* Ideal flow */
+.ideal-flow {
+  background: linear-gradient(135deg, rgba(0,201,167,0.08), rgba(0,201,167,0.02));
+  border: 1px solid rgba(0,201,167,0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+.ideal-flow h4 {
+  color: var(--accent2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
+}
+.ideal-flow .flow-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ideal-flow .flow-text .arr {
+  color: var(--accent2);
+  font-weight: 400;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  color: var(--gray);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Simple list styling */
+.simple-list {
+  list-style: none;
+  padding: 0;
+}
+.simple-list li {
+  padding: 0.4rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--white);
+}
+.simple-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--gray);
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Nav */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  transform: translateY(-100%);
+  transition: transform 0.3s;
+}
+.nav.visible { transform: translateY(0); }
+.nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  gap: 2rem;
+  overflow-x: auto;
+}
+.nav-brand {
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  background: linear-gradient(135deg, var(--accent), #ff9a5c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.nav a:hover { color: var(--white); }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">ショート編集マニュアル</div>
+    <a href="#premise">判断基準</a>
+    <a href="#selection">選定プロセス</a>
+    <a href="#hook">冒頭フック</a>
+    <a href="#template">指示書</a>
+    <a href="#compare">良い例/悪い例</a>
+    <a href="#telop">テロップ</a>
+    <a href="#se">SE・画角</a>
+    <a href="#checklist">チェックリスト</a>
+    <a href="#flow">運用フロー</a>
+    <a href="#caution">注意点</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">EDITOR'S GUIDE</div>
+  <h1>切り抜きショート動画<br><span>編集指示マニュアル</span></h1>
+  <div class="hero-line"></div>
+  <p class="hero-sub">ディレクター・編集者のための実践ガイド。<br>切り抜き箇所の選定から指示書の書き方まで。</p>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<!-- 01 大前提 -->
+<section id="premise">
+  <div class="container">
+    <div class="section-num">01 — 判断基準</div>
+    <h2 class="section-title">何を切り抜くか</h2>
+    <p class="section-lead">切り抜き箇所を選ぶ前に、まずこの大前提を押さえてください。</p>
+
+    <div class="big-quote">
+      その30〜60秒だけで「見てよかった」と思える箇所でなければ、切り抜く価値はない。
+      <small>単体で有益 ＋ 完結していること。「続きはこちら」は視聴者の心理的障壁になる。</small>
+    </div>
+
+    <div class="grid-2">
+      <div class="compare-good">
+        <div style="margin-bottom:1rem;"><span class="tag tag-green">切り抜いて ◎</span></div>
+        <ul class="simple-list">
+          <li>結論がコンパクトにまとまっている</li>
+          <li>「へぇ、そうなんだ」と驚きがある</li>
+          <li>具体的な数字・事例が含まれる</li>
+          <li>演者のテンション・熱量が高い</li>
+          <li>初見でも「自分ごと」に感じられる</li>
+        </ul>
+      </div>
+      <div class="compare-bad">
+        <div style="margin-bottom:1rem;"><span class="tag tag-red">切り抜き ✕</span></div>
+        <ul class="simple-list">
+          <li>前提の説明が長く必要</li>
+          <li>文脈がないと意味が通じない</li>
+          <li>抽象的な話が続く</li>
+          <li>淡々と説明しているだけ</li>
+          <li>受講生にしか刺さらない内部向けの話</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 選定プロセス -->
+<section id="selection">
+  <div class="container">
+    <div class="section-num">02 — 選定プロセス</div>
+    <h2 class="section-title">データで選ぶ、感覚で選ばない</h2>
+    <p class="section-lead">視聴維持率と4要素チェックで、再現性のある選定を行います。</p>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>視聴維持率グラフの「山」を確認する</h4>
+        <p>YouTubeアナリティクスで視聴維持率グラフを開き、山（上昇）になっている箇所をピックアップ。山＝視聴者が食いついた箇所であり、最も切り抜き向き。逆に谷は離脱箇所なのでNG。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>4要素チェックで採点する</h4>
+        <p>各候補箇所を以下の4要素で10点満点評価。合計30点以上で採用。</p>
+      </div>
+    </div>
+
+    <div class="element-grid">
+      <div class="element-card el-impact">
+        <div class="el-name" style="color:var(--accent)">インパクト</div>
+        <div class="el-desc">最初の1〜2秒で<br>「おっ」と思わせる<br>瞬間があるか</div>
+        <div class="el-score">/10</div>
+      </div>
+      <div class="element-card el-specific">
+        <div class="el-name" style="color:var(--accent2)">具体性</div>
+        <div class="el-desc">数字・商品名・店名<br>など具体的な情報が<br>あるか</div>
+        <div class="el-score">/10</div>
+      </div>
+      <div class="element-card el-benefit">
+        <div class="el-name" style="color:var(--yellow)">ベネフィット</div>
+        <div class="el-desc">視聴者が<br>「自分も得をする」と<br>感じる情報か</div>
+        <div class="el-score">/10</div>
+      </div>
+      <div class="element-card el-curiosity">
+        <div class="el-name" style="color:var(--purple)">好奇心</div>
+        <div class="el-desc">「なぜ？」<br>「どうやって？」と<br>続きが気になるか</div>
+        <div class="el-score">/10</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <div class="score-badge">合計 30点以上 → 採用</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 冒頭フック -->
+<section id="hook">
+  <div class="container">
+    <div class="section-num">03 — 冒頭フック設計</div>
+    <h2 class="section-title">冒頭2秒が勝負</h2>
+    <p class="section-lead">自己紹介から始めるのは損。問いかけ or 結論からスタートする。<br>編集者への指示で最も丁寧に書くべきは冒頭の設計。</p>
+
+    <div class="hook-card">
+      <div class="hook-label" style="background:var(--accent);color:#fff;">A 結論ファースト</div>
+      <div class="hook-example">「この1着で利益8,000円です」</div>
+      <div class="hook-note">商品アップ映像から開始</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label" style="background:var(--accent2);color:#fff;">B 問いかけ型</div>
+      <div class="hook-example">「絶対に見るべき棚、知ってますか？」</div>
+      <div class="hook-note">店舗の棚の映像から開始</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label" style="background:var(--yellow);color:#111;">C 意外性型</div>
+      <div class="hook-example">「500円の服、メルカリで12,000円で売れました」</div>
+      <div class="hook-note">値札アップ映像から開始</div>
+    </div>
+
+    <p style="color:var(--gray);font-size:0.85rem;margin-top:1.5rem;">※ 元動画の該当箇所がそのまま使えない場合は、テロップで冒頭フックを追加してから本編に入る構成にしてください。</p>
+  </div>
+</section>
+
+<!-- 04 指示書テンプレート -->
+<section id="template">
+  <div class="container">
+    <div class="section-num">04 — 指示書テンプレート</div>
+    <h2 class="section-title">毎回このフォーマットで指示する</h2>
+    <p class="section-lead">8項目を埋めるだけで、編集者が迷わず制作できる指示書になります。</p>
+
+    <div class="template-grid">
+      <div class="template-item">
+        <div class="t-num">1</div>
+        <div><h5>元動画</h5><p>タイトル＋URL</p></div>
+      </div>
+      <div class="template-item">
+        <div class="t-num">2</div>
+        <div><h5>切り抜き箇所</h5><p>タイムスタンプ（±調整幅も明記）</p></div>
+      </div>
+      <div class="template-item">
+        <div class="t-num">3</div>
+        <div><h5>選んだ理由</h5><p>なぜこの箇所が価値あるか</p></div>
+      </div>
+      <div class="template-item">
+        <div class="t-num" style="background:var(--red);">4</div>
+        <div><h5>冒頭フック指示 <span style="color:var(--red);font-size:0.75rem;">最重要</span></h5><p>開始地点＋冒頭テロップ</p></div>
+      </div>
+      <div class="template-item">
+        <div class="t-num">5</div>
+        <div><h5>ショートのタイトル</h5><p>SEOキーワード入り</p></div>
+      </div>
+      <div class="template-item">
+        <div class="t-num">6</div>
+        <div><h5>テロップ指示</h5><p>色変え箇所・強調箇所</p></div>
+      </div>
+      <div class="template-item">
+        <div class="t-num">7</div>
+        <div><h5>BGM・尺の目安</h5><p>BPM・秒数（30〜60秒）</p></div>
+      </div>
+      <div class="template-item">
+        <div class="t-num">8</div>
+        <div><h5>末尾の処理</h5><p>誘導不要。サムネ2秒表示のみ</p></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.1rem;margin:2.5rem 0 1rem;font-weight:700;">指示書の記入例</h3>
+    <div class="code-block"><span class="hl">■ 元動画</span>
+タイトル：アパレルせどり仕入れ同行
+URL：https://youtu.be/xxxxx
+
+<span class="hl">■ 切り抜き箇所</span>
+タイムスタンプ：<span class="val">12:34〜13:48</span>
+
+<span class="hl">■ この箇所を選んだ理由</span>
+<span class="hl2">・「予算5,000円で〇〇を仕入れて△△円で売れた」</span>という
+　具体的な数字が入っており、初見でも価値が伝わる
+・演者のテンションが上がっている瞬間で画として強い
+
+<span class="hl">■ 冒頭フック指示（最重要）</span>
+・冒頭1秒目に表示するテロップ：
+　<span class="val">「5,000円が3日で〇万円になった仕入れ方法」</span>
+・元動画の12:34からではなく、
+　<span class="val">12:45</span>の「これマジで誰も知らないんですけど」から開始
+
+<span class="hl">■ ショートのタイトル</span>
+「アパレルせどり｜5,000円仕入れで利益〇万円の方法」
+
+<span class="hl">■ テロップ指示</span>
+・ベース：白文字ゴシック（シャドウ強め）
+・強調：<span class="val">「5,000円」「〇万円」</span>は色変え or サイズアップ
+・1画面 <span class="val">13文字以内</span>
+
+<span class="hl">■ BGM</span>
+テンポ感のある曲（BPM100〜120）、音量は声の邪魔しない程度
+
+<span class="hl">■ 尺の目安</span>
+<span class="val">30〜45秒</span>（長くても60秒以内）
+
+<span class="hl">■ 末尾の処理</span>
+「続きはこちら」等の誘導テキストは不要
+元動画のサムネイルを画面下部に2秒表示するだけでOK</div>
+  </div>
+</section>
+
+<!-- 05 良い例/悪い例 -->
+<section id="compare">
+  <div class="container">
+    <div class="section-num">05 — 指示の良い例・悪い例</div>
+    <h2 class="section-title">タイムスタンプだけでは指示にならない</h2>
+    <p class="section-lead">編集者が判断に迷わない指示を書くことが、クオリティと修正回数に直結します。</p>
+
+    <div class="grid-2">
+      <div class="compare-bad">
+        <div style="margin-bottom:1rem;"><span class="tag tag-red">✕ ダメな指示</span></div>
+        <div style="background:rgba(255,107,107,0.08);border-radius:8px;padding:1rem;font-family:monospace;font-size:0.85rem;margin-bottom:1rem;">
+          「12:30〜13:30を切り抜いて<br>ショートにしてください」
+        </div>
+        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:0.75rem;">編集者が判断できない点：</p>
+        <ul class="simple-list">
+          <li style="color:var(--red);">冒頭をどう始めるのか？</li>
+          <li style="color:var(--red);">テロップはどう入れる？</li>
+          <li style="color:var(--red);">どこが見せ場？</li>
+          <li style="color:var(--red);">尺の調整はしていい？</li>
+        </ul>
+      </div>
+      <div class="compare-good">
+        <div style="margin-bottom:1rem;"><span class="tag tag-green">◎ 良い指示</span></div>
+        <div style="font-size:0.85rem;line-height:2;">
+          <strong>範囲：</strong>12:30〜13:30（±10秒OK）<br>
+          <strong>冒頭：</strong>12:45から開始、前振りカット<br>
+          <strong>冒頭テロップ：</strong><br>
+          <span style="color:var(--yellow);">「500円→12,000円｜利益率2,300%」</span><br>
+          <strong>見せ場：</strong>13:10 商品アップ＋0.5秒間＋SE<br>
+          <strong>末尾：</strong>13:25で終了、以降カット<br>
+          <strong>尺目標：</strong>35〜40秒
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 テロップ -->
+<section id="telop">
+  <div class="container">
+    <div class="section-num">06 — テロップの指示ルール</div>
+    <h2 class="section-title">1画面13文字以内</h2>
+    <p class="section-lead">人間が一気に読める文字数は約13文字が限界。それ以上並べると離脱されます。</p>
+
+    <div class="telop-grid">
+      <div class="telop-card">
+        <h4 style="color:var(--accent);">文字数ルール</h4>
+        <ul class="simple-list">
+          <li><strong>1画面13文字以内</strong></li>
+          <li>長いセリフは分割表示</li>
+          <li style="color:var(--gray);font-size:0.82rem;margin-top:0.5rem;">
+            例：「営業は商品の説明を<br>するほど売れなくなる」<br>
+            → 1回目「営業は」<br>
+            → 2回目「商品の説明を<br>　するほど売れなくなる」
+          </li>
+        </ul>
+      </div>
+      <div class="telop-card">
+        <h4 style="color:var(--accent2);">フォント・デザイン</h4>
+        <ul class="simple-list">
+          <li>ベース：<strong>白文字ゴシック</strong></li>
+          <li>シャドウ<strong>強め</strong></li>
+          <li>数字・金額は<span style="color:var(--yellow);font-weight:700;">色変え</span></li>
+          <li>アウトライン不使用<br><span style="color:var(--gray);font-size:0.82rem;">→ シャドウで対応</span></li>
+        </ul>
+      </div>
+      <div class="telop-card">
+        <h4 style="color:var(--yellow);">表示タイミング</h4>
+        <ul class="simple-list">
+          <li>セリフの<strong>頭出しと同時</strong>に表示</li>
+          <li><strong style="color:var(--red);">0.1秒の間も空けない</strong></li>
+          <li>ジェットカットで処理</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SE・画角 -->
+<section id="se">
+  <div class="container">
+    <div class="section-num">07 — SE（効果音）と画角</div>
+    <h2 class="section-title">入れすぎ厳禁。声の力を殺さない</h2>
+    <p class="section-lead">3秒に1回ルールに固執する必要はありません。大事な話にSEをピコンピコン入れると逆効果。</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:1.25rem;"><span class="tag tag-accent">SE（効果音）</span></h3>
+        <div class="se-row">
+          <div class="se-scene">数字が出る瞬間</div>
+          <div class="se-action" style="color:var(--yellow);">→「チャリン」系</div>
+        </div>
+        <div class="se-row">
+          <div class="se-scene">驚きの瞬間</div>
+          <div class="se-action" style="color:var(--accent);">→「ドン」系</div>
+        </div>
+        <div class="se-row">
+          <div class="se-scene">ノウハウ解説パート</div>
+          <div class="se-action">→ 控えめ（入れすぎない）</div>
+        </div>
+        <div class="se-row">
+          <div class="se-scene">演者が熱く語る箇所</div>
+          <div class="se-action" style="color:var(--accent2);">→ SEなし（声を活かす）</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:1.25rem;"><span class="tag tag-accent2">画角切り替え</span></h3>
+        <div class="se-row">
+          <div class="se-scene">冒頭2秒</div>
+          <div class="se-action">→ アップ（顔 or 商品）</div>
+        </div>
+        <div class="se-row">
+          <div class="se-scene">解説パート</div>
+          <div class="se-action">→ 引き↔アップを5〜8秒ごと</div>
+        </div>
+        <div class="se-row">
+          <div class="se-scene">見せ場</div>
+          <div class="se-action">→ 商品ドアップ＋テロップ</div>
+        </div>
+        <div class="se-row">
+          <div class="se-scene">末尾</div>
+          <div class="se-action">→ 演者のアップで締め</div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--gray);margin-top:1rem;">※ 引きが弱い場合は下から煽り気味に撮ると強く見える</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 チェックリスト -->
+<section id="checklist">
+  <div class="container">
+    <div class="section-num">08 — 最終チェックリスト</div>
+    <h2 class="section-title">納品前に全項目を確認する</h2>
+    <p class="section-lead">このリストを通過しないショートは投稿しない。</p>
+
+    <div class="card">
+      <ul class="check-list">
+        <li>その30〜60秒だけで「完結」しているか</li>
+        <li>冒頭1〜2秒で視聴者の手が止まるインパクトがあるか</li>
+        <li>具体的な数字（金額・期間・個数など）が含まれているか</li>
+        <li>初見の人が前提知識なしで理解できるか</li>
+        <li>演者のテンション・表情が良い瞬間が含まれているか</li>
+        <li>末尾がダラダラせず、スパッと終われるか</li>
+        <li>サムネに使える「絵になる瞬間」があるか</li>
+        <li>タイトルに使えるSEOキーワードが自然に入るか</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 09 運用フロー -->
+<section id="flow">
+  <div class="container">
+    <div class="section-num">09 — 運用フロー</div>
+    <h2 class="section-title">ディレクター ↔ 編集者の週次フロー</h2>
+    <p class="section-lead">この8ステップを毎週回すことで、データドリブンなショート運用が定着します。</p>
+
+    <div class="flow-track">
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle dir">1</div><div class="flow-label">視聴維持率<br>確認</div><div class="flow-role">ディレクター</div></div><div class="flow-arrow">→</div></div>
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle dir">2</div><div class="flow-label">山を3〜5箇所<br>ピックアップ</div><div class="flow-role">ディレクター</div></div><div class="flow-arrow">→</div></div>
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle dir">3</div><div class="flow-label">4要素チェック<br>30点↑を採用</div><div class="flow-role">ディレクター</div></div><div class="flow-arrow">→</div></div>
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle dir">4</div><div class="flow-label">指示書<br>作成</div><div class="flow-role">ディレクター</div></div><div class="flow-arrow">→</div></div>
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle edit">5</div><div class="flow-label">編集<br>制作</div><div class="flow-role">編集者</div></div><div class="flow-arrow">→</div></div>
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle dir">6</div><div class="flow-label">最終<br>チェック</div><div class="flow-role">ディレクター</div></div><div class="flow-arrow">→</div></div>
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle other">7</div><div class="flow-label">投稿</div><div class="flow-role"></div></div><div class="flow-arrow">→</div></div>
+      <div class="flow-step"><div class="flow-node"><div class="flow-circle other">8</div><div class="flow-label">効果検証</div><div class="flow-role">翌週</div></div></div>
+    </div>
+
+    <div style="display:flex;gap:1.5rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:0.5rem;"><div style="width:14px;height:14px;background:var(--accent);border-radius:4px;"></div><span style="font-size:0.8rem;color:var(--gray);">ディレクター</span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem;"><div style="width:14px;height:14px;background:var(--accent2);border-radius:4px;"></div><span style="font-size:0.8rem;color:var(--gray);">編集者</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 注意点 -->
+<section id="caution">
+  <div class="container">
+    <div class="section-num">10 — アパリセ特有の注意点</div>
+    <h2 class="section-title">切り抜くのは「純粋に有益な情報」だけ</h2>
+    <p class="section-lead">宣伝色のある箇所を入れると、数字で明確に離脱が確認できます。</p>
+
+    <div class="caution-item">
+      <div class="caution-x">✕</div>
+      <div class="caution-text">スクールの直接的な宣伝部分</div>
+      <div class="caution-reason">離脱を誘発する</div>
+    </div>
+    <div class="caution-item">
+      <div class="caution-x">✕</div>
+      <div class="caution-text">受講生の内部事情に踏み込んだ話</div>
+      <div class="caution-reason">初見には響かない</div>
+    </div>
+    <div class="caution-item">
+      <div class="caution-x">✕</div>
+      <div class="caution-text">「スクールに入れば…」というCTA部分</div>
+      <div class="caution-reason">ショートでは逆効果</div>
+    </div>
+    <div class="caution-item">
+      <div class="caution-x">✕</div>
+      <div class="caution-text">競合の批判やネガティブな話題</div>
+      <div class="caution-reason">ブランドイメージを損なう</div>
+    </div>
+
+    <div class="ideal-flow">
+      <h4>理想の導線</h4>
+      <div class="flow-text">
+        価値あるショート <span class="arr">→</span> チャンネル訪問 <span class="arr">→</span> 長尺視聴 <span class="arr">→</span> 信頼構築 <span class="arr">→</span> LINE登録
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  切り抜きショート動画 編集指示マニュアル
+</footer>
+
+<script>
+// Show nav on scroll
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > 300) {
+    nav.classList.add('visible');
+  } else {
+    nav.classList.remove('visible');
+  }
+  lastScroll = y;
+});
+
+// Smooth anchor scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
